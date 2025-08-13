@@ -40,10 +40,13 @@ export const Transactions = () => {
                     )
                 })}
             </ul>
+
+            <div className={styles.actions}>
+                <Button>
+                    <IconCurrency /> Adicionar transação
+                </Button>
+            </div>
             
-            <Button>
-                <IconCurrency /> Adicionar transação
-            </Button>
         </>
     )
 }
