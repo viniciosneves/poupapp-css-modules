@@ -8,54 +8,66 @@ import Card from './components/Card'
 import { DailyBudget } from './components/DailyBudget'
 import { SavingStatus } from './components/SavingsStatus'
 
+import styles from './app.module.css'
+
 function App() {
   return (
     <Container>
       <Aside />
       <Main>
-        <SearchInput />
-        <div>
-          <Typography variant="h1">
-            Olá, Vinny!
-          </Typography>
-          <Typography variant="body">
-            Veja como estão suas finanças hoje.
-          </Typography>
+        <div className={styles.container}>
+          <SearchInput />
+          <div>
+            <Typography variant="h1">
+              Olá, Vinny!
+            </Typography>
+            <Typography variant="body">
+              Veja como estão suas finanças hoje.
+            </Typography>
+          </div>
+          <section className={styles.grid}>
+            <Card>
+              <Card.Header>
+                Orçamento diário disponível:
+              </Card.Header>
+              <Card.Body>
+                <DailyBudget value={250} />
+              </Card.Body>
+            </Card>
+            <Card>
+              <Card.Header>
+                Progresso da meta financeira
+              </Card.Header>
+              <Card.Body>
+                <SavingStatus percent={42} />
+              </Card.Body>
+            </Card>
+            <Card>
+              <Card.Header>
+                Orçamento diário disponível:
+              </Card.Header>
+              <Card.Body>
+                R$ 200
+              </Card.Body>
+            </Card>
+            <Card>
+              <Card.Header>
+                Orçamento diário disponível:
+              </Card.Header>
+              <Card.Body>
+                <p>R$ 200</p>
+                <p>R$ 200</p>
+                <p>R$ 200</p>
+                <p>R$ 200</p>
+                <p>R$ 200</p>
+                <p>R$ 200</p>
+                <p>R$ 200</p>
+                <p>R$ 200</p>
+                <p>R$ 200</p>
+              </Card.Body>
+            </Card>
+          </section>
         </div>
-        <section>
-          <Card>
-            <Card.Header>
-              Orçamento diário disponível:
-            </Card.Header>
-            <Card.Body>
-              <DailyBudget value={250} />
-            </Card.Body>
-          </Card>
-          <Card>
-            <Card.Header>
-              Progresso da meta financeira
-            </Card.Header>
-            <Card.Body>
-              <SavingStatus percent={42} />
-            </Card.Body>
-          </Card>
-          <Card>
-            <Card.Header>
-              Orçamento diário disponível:
-            </Card.Header>
-            <Card.Body>
-              R$ 200
-            </Card.Body>
-          </Card>
-          <Card>
-            <Card.Header>
-              Orçamento diário disponível:
-            </Card.Header>
-            <Card.Body>
-              R$ 200
-            </Card.Body>
-          </Card>
-        </section>
       </Main>
     </Container>
   )
